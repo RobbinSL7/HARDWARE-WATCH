@@ -14,58 +14,33 @@ public class Main {
 
         System.out.println("Welcome To Hardware-Watch");
 
-        while (true) {
-            System.out.print("Enter Asset Tag (Or Exit to finish) :");
-            String tagInput = scnr.nextLine().trim();
+        boolean systemActive = true;
+        while (systemActive) {
+            System.out.print("Options Menu: \n");
+            System.out.print("1.addAsset, 2.displayFleet, 3.searchAsset, 4.updateAsset, 5. Exit) : ");
 
-            // Escape Hatch
-            if (tagInput.equalsIgnoreCase("Exit")) {
-                System.out.print("Exiting Menu");
-                break;
-            }
-
-
-            // Intake Mode
-            HardwareAsset item = new HardwareAsset();  // Outer Container Setup
-            item.deviceState = new DeviceState();    // Inner Container Setup
-
-
-            item.assetTag = tagInput;
-
-            System.out.print("Enter The Asset Category:");
-            item.category = scnr.nextLine().trim();
-
-            System.out.print("Enter the Asset Purchase Cost: ");
-            item.purchaseCost = Double.parseDouble(scnr.nextLine().trim());
-
-            System.out.print("Enter The Asset Status: ");
-            item.deviceState.deploymentStatus = scnr.nextLine().trim();
-
-            System.out.print("Enter The Assigned User: ");
-            item.deviceState.assignedUser = scnr.nextLine().trim();
-
-            fleet.add(item);
-            System.out.println("Asset Successfully Logged");
-
-
-            System.out.print("Would you like to add another? (Y/N)");
             String choice = scnr.nextLine().trim();
 
-            if (choice.equalsIgnoreCase("N")) {
-                System.out.println("Exiting System,Thank You For Using Hardware-Watch!");
+            switch (choice) {
+                case "1" -> FleetOps.addAsset(fleet, scnr);
+                case "2" -> System.out.println("Display Fleet coming soon.");
+                case "3" -> System.out.println("Asset Search coming soon.");
+                case "4" -> System.out.println("Update Asset coming soon.");
+                case "5" -> systemActive = false;
+                default -> System.out.println("Invalid choice.");
 
+                  }
 
-                break;
             }
 
+                System.out.println("Exiting System,Thank You For Using Hardware-Watch!");
+
+     }
+
 
         }
 
-        for (int i = 0; i < fleet.size(); i++) {
-            HardwareAsset fleetCheck = fleet.get(i);
-            System.out.println("Index " + i + ":" + fleetCheck.assetTag + " | $" + fleetCheck.purchaseCost);
 
-        }
-    }
 
-}
+
+
