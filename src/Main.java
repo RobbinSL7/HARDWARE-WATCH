@@ -24,7 +24,7 @@ public class Main {
             switch (choice) {
                 case "1" -> FleetOps.addAsset(fleet, scnr);
                 case "2" -> System.out.println("Display Fleet coming soon.");
-                case "3" -> System.out.println("Asset Search coming soon.");
+                case "3" -> FleetOps.searchAsset(fleet, scnr);
                 case "4" -> System.out.println("Update Asset coming soon.");
                 case "5" -> systemActive = false;
                 default -> System.out.println("Invalid choice.");

@@ -28,4 +28,65 @@ public class FleetOps {
          System.out.println("Asset Successfully Logged");
 
      }
-}
+
+ public static void searchAsset(List<HardwareAsset> fleet, Scanner scnr) {
+
+         if(fleet.isEmpty()) {
+             System.out.println("No Assets Stored");
+             return;
+
+         }
+
+         System.out.print("Enter Asset Tag: ");
+         String searchTag= scnr.nextLine().trim();
+
+
+         boolean found = false;
+
+         for(int i = 0; i < fleet.size(); i++) {
+             HardwareAsset asset = fleet.get(i);
+
+             if(searchTag.equalsIgnoreCase(asset.assetTag)) {
+
+                 System.out.println("Asset Tag: " + asset.assetTag);
+
+                 System.out.println("Asset Category: " + asset.category);
+
+                 System.out.println("Asset Purchase Cost ($): " + asset.purchaseCost);
+
+                 System.out.println("Asset Status: " + asset.deviceState.deploymentStatus);
+
+                 System.out.println("Assigned User: " + asset.deviceState.assignedUser);
+
+                 found = true;
+                 break;
+             }
+         }
+
+         if (!found) {
+             System.out.println("Asset not found.");
+         }
+
+
+
+
+             }
+
+
+         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
