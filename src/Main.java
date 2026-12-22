@@ -25,20 +25,15 @@ public class Main {
                 case "1" -> FleetOps.addAsset(fleet, scnr);
                 case "2" -> FleetOps.displayFleet(fleet, scnr);
                 case "3" -> FleetOps.searchAsset(fleet, scnr);
-                case "4" -> System.out.println("Update Asset coming soon.");
+                case "4" -> FleetOps.updateAsset(fleet, scnr);
                 case "5" -> systemActive = false;
                 default -> System.out.println("Invalid choice.");
-
-                  }
-
             }
-
-                System.out.println("Exiting System,Thank You For Using Hardware-Watch!");
-
-     }
-
-
         }
+
+        System.out.println("Exiting System,Thank You For Using Hardware-Watch!");
+    }
+}
 
 
 
