@@ -17,7 +17,7 @@ public class Main {
         boolean systemActive = true;
         while (systemActive) {
             System.out.print("Options Menu: \n");
-            System.out.print("1.addAsset, 2.displayFleet, 3.searchAsset, 4.updateAsset, 5. Exit) : ");
+            System.out.print("1.addAsset, 2.displayFleet, 3.searchAsset, 4.updateAsset, 5. Save & Exit) : ");
 
             String choice = scnr.nextLine().trim();
 
@@ -26,7 +26,10 @@ public class Main {
                 case "2" -> FleetOps.displayFleet(fleet, scnr);
                 case "3" -> FleetOps.searchAsset(fleet, scnr);
                 case "4" -> FleetOps.updateAsset(fleet, scnr);
-                case "5" -> systemActive = false;
+                case "5" -> {
+                    CsvEngine.saveFleet(fleet);
+                    systemActive = false;
+                }
                 default -> System.out.println("Invalid choice.");
             }
         }
